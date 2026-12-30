@@ -104,3 +104,7 @@ figure{margin:0 0 28px}figcaption{font-size:14px;line-height:1.4;color:var(--sof
 @media(max-width:700px){.ust .in{flex-wrap:wrap;gap:6px 20px;padding-bottom:4px}.ust nav{width:100%;justify-content:space-between;gap:0 10px}.kes,.trg{grid-template-columns:minmax(0,1fr)}.trg{gap:0}.tr:not(.mini) .nk{r:26px;stroke-width:5}.tr .no{font-size:30px}.tr .et{font-size:44px;stroke-width:12px}.tr .et[x]{transform:translateX(12px)}.tr .et[text-anchor]{transform:translateX(-12px)}}
 @media(max-width:560px){.lst a:first-child{display:grid;border-top:1px solid var(--line);padding:16px 0}.lst a:first-child img{aspect-ratio:1}.lst a:first-child h3{font-size:21px}.lst a:first-child small{margin-top:0}}
 .lst a[hidden]{display:none!important}
+
+/* Duvar kâğıtları */
+.dv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,210px),1fr));gap:34px 22px;margin-top:28px}.dv figure{margin:0}.dv img,.dvs img{display:block;width:100%;height:auto;aspect-ratio:516/1118;object-fit:cover;border-radius:18px}.dv figcaption{font-weight:800;font-size:18px;line-height:1.2;margin:12px 0 10px}.ind{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--y);color:var(--k);font-weight:800;text-decoration:none;font-family:inherit}.dvn{margin-top:34px}
+.dvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:20px}@media(max-width:700px){.dvs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dvs img:nth-child(n+4){display:none}.dv{gap:28px 14px}.dv img,.dvs img{border-radius:12px}}
