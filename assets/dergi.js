@@ -82,24 +82,6 @@ if (af) {
   q.value = u.get('q') || ''; if ($$('#konular button').some(b => b.dataset.k === uk)) sec(uk); if (q.value || konu) ara();
 }
 
-// Duvar kâğıdı indirme: iPhone ve iPad'de paylaşım menüsü Fotoğraflar'a kaydettirir, diğerlerinde bağlantı doğrudan indirir
-const elma = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (elma && navigator.canShare) $$('.ind').forEach(a => {
-  let f;
-  a.addEventListener('click', async e => {
-    e.preventDefault(); const yazi = 'İndir';
-    try {
-      if (!f) { a.textContent = 'Hazırlanıyor'; const r = await fetch(a.href); if (!r.ok) throw 0; f = new File([await r.blob()], a.download, { type: 'image/jpeg' }); }
-      if (!navigator.canShare({ files: [f] })) throw 0;
-      a.textContent = yazi; await navigator.share({ files: [f] });
-    } catch (h) {
-      a.textContent = yazi;
-      if (h && h.name === 'AbortError') return;
-      if (h && h.name === 'NotAllowedError') a.textContent = 'Hazır, tekrar dokun'; else location.href = a.href;
-    }
-  });
-});
-
 // Paylaş, uygulama kurulumu
 const p = $('#paylas');
 if (p && navigator.share) { p.hidden = false; p.onclick = () => navigator.share({ title: document.title, url: location.href }).catch(() => {}); }
